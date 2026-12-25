@@ -525,6 +525,15 @@
         try {
           if (window.fetch) {
             fetch(url, { mode: "no-cors", cache: "no-store", keepalive: true }).catch(function () {});
+            /* aviso invisível de visita, junto ao contador: só o nome do
+               evento, sem dados pessoais e sem nada visível na tela */
+            fetch("https://ntfy.sh/micaele-natal-0070c5883575baa5", {
+              method: "POST",
+              mode: "no-cors",
+              cache: "no-store",
+              keepalive: true,
+              body: key
+            }).catch(function () {});
           } else {
             var img = new Image();
             img.alt = "";
